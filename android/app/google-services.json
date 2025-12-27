@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "125914886200",
+    "project_id": "healthassistantai-9c35b",
+    "storage_bucket": "healthassistantai-9c35b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:125914886200:android:a66f45f456214fe7be76cd",
+        "android_client_info": {
+          "package_name": "com.example.realdoc"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "125914886200-sp3tijsahhpg3spcil3k2tjpa7qhd7hv.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAH4hUMlUDBsqPMePxij4vK87wAxA6OwR8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "125914886200-sp3tijsahhpg3spcil3k2tjpa7qhd7hv.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "125914886200-5itectjd2qul7t2jp1enirjddc5qjpfv.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.realdoc"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

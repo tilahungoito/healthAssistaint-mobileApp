@@ -1,0 +1,64 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String   @id
+  betterAuthId String  @unique
+  email       String?
+  name        String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  healthRecords    HealthRecord[]
+  personalSettings PersonalSettings?
+  feedback         ModelFeedback[]
+}
+
+model HealthRecord {
+  id          String   @id @default(cuid())
+  userId      String
+  symptoms    String
+  userInput   String
+  aiResult    Json
+  modelVersion String  @default("v1")
+  createdAt   DateTime @default(now())
+
+  user     User            @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  feedback ModelFeedback[]
+}
+
+model PersonalSettings {
+  id            String   @id @default(cuid())
+  userId        String   @unique
+  language      String   @default("en")
+  units         String   @default("metric")
+  alertThreshold Int     @default(5)
+  lastUpdated   DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+}
+
+model ModelFeedback {
+  id            String   @id @default(cuid())
+  userId        String
+  healthRecordId String?
+  rating        Int?
+  comment        String?
+  createdAt     DateTime @default(now())
+
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  healthRecord HealthRecord? @relation(fields: [healthRecordId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+}
+
+
+
+
