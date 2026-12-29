@@ -2,6 +2,14 @@
 
 A comprehensive Flutter mobile application that replicates all functionality from the health-assistant web app, including AI-powered health analysis, authentication, health facilities finder, malaria detection, and more.
 
+## 🎓 Research context
+
+RealDoc is the mobile companion to [HealthyDoc](https://github.com/tilahungoito/healthydoc), part of my graduation research on applied AI for health in Ethiopia, built over two semesters. It brings symptom analysis, the AI doctor, a facility finder and image-based detection to a phone, in **English, Amharic and Tigrinya**. A sibling project, [Nourish Ethiopia AI](https://github.com/tilahungoito/nourish-ethiopia-ai), applies the same approach to child nutrition.
+
+**Why a mobile client.** Most users reach the internet on phones, often on weak connections. The app keeps the same backend and models as the web app, so there is a single source of truth for AI behaviour and health records.
+
+**Scope and limits.** The image-detection models rely on the same backend as HealthyDoc, and accuracy figures for them are not reported in these repositories. Outputs are decision support for triage and education. This is a research prototype and not a medical device. It does not replace a clinician.
+
 ## Features
 
 - 🔐 **Authentication**: Better Auth integration with email/password and Google Sign-In
